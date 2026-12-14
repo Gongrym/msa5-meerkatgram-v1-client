@@ -1,32 +1,34 @@
 <script setup>
-import { RouterLink } from "vue-router";
-import myAxios from "../../api/myAxios";
-import { onBeforeMount, ref } from "vue";
+import { onBeforeMount, ref } from 'vue';
+import { RouterLink } from 'vue-router';
+import myAxios from '../../api/myAxios';
 
 const posts = ref([]);
 const nextPage = ref(0);
-const hasNext =ref(true);
+const hasNext = ref(true);
 
-const getpagination = async () => {
+const getPagination = async () => {
   try {
     const params = {
       page: nextPage.value,
     };
-    const response = await myAxios.get('/api/posts', {params});
+
+    const response = await myAxios.get('/api/posts', { params });
     posts.value.push(...response.data.payload.posts);
     nextPage.value = response.data.payload.page + 1;
     hasNext.value = response.data.payload.hasNext;
 
     console.log(response);
   } catch (error) {
-    console.log(error);
+    console.error(error);
   }
-};
+}
 
-// ----------------------
-//라이프 사이클 훅스
-//-----------------------
-onBeforeMount(getpagination);
+// -----------------------
+// 라이프 사이클 훅스
+// -----------------------
+onBeforeMount(getPagination);
+
 </script>
 
 <template>
@@ -34,14 +36,16 @@ onBeforeMount(getpagination);
     <div class="post-grid">
       <div v-for="post in posts" :key="post.id">
         <RouterLink class="post-thumb" :to="`/posts/${post.id}`">
-          <img :src="post.image" :alt="post.id" />
+          <img :src="post.image" :alt="post.id">
         </RouterLink>
       </div>
     </div>
-
     <div class="more">
-      <button class="btn btn-outline"
-      @click="getpagination()">더 보기</button>
+      <button
+        v-if="hasNext"
+        class="btn btn-outline"
+        @click="getPagination()"
+      >더 보기</button>
     </div>
   </main>
 </template>
