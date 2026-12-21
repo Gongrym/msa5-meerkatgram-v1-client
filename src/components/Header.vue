@@ -1,6 +1,7 @@
 <script setup>
 import { RouterLink, useRouter } from "vue-router";
 import { useAuthStore } from "../store/useAuthStore";
+import myAxios from "../api/myAxios";
 
 const router = useRouter();
 const authStore = useAuthStore();
@@ -15,9 +16,12 @@ const redirectSignUp = () => {
 };
 
 const logout = () => {
-  //
-};
+  try{
+    await myAxios.post('/api/auth/logout')
+  }catch(error){
 
+  }
+};
 </script>
 
 <template>
@@ -40,8 +44,13 @@ const logout = () => {
         회원가입
       </button>
 
-      <button v-if="authStore.isLoggedIn" class="btn btn-small" @click="logout()">
-        로그아웃</button>
+      <button
+        v-if="authStore.isLoggedIn"
+        class="btn btn-small"
+        @click="logout()"
+      >
+        로그아웃
+      </button>
     </div>
   </header>
 </template>
