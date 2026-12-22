@@ -1,27 +1,30 @@
 <script setup>
-import { RouterLink, useRouter } from "vue-router";
-import { useAuthStore } from "../store/useAuthStore";
-import myAxios from "../api/myAxios";
+import { RouterLink, useRouter } from 'vue-router';
+import { useAuthStore } from '../store/useAuthStore';
+import myAxios from '../api/myAxios';
 
 const router = useRouter();
 const authStore = useAuthStore();
 
 const redirectLogin = () => {
   // URL을 히스토리 스택에 추가하고 해당 URL로 이동
-  router.push("/login");
-};
+  router.push('/login');
+}
 
 const redirectSignUp = () => {
-  router.push("/sign-up");
-};
+  router.push('/sign-up');
+}
 
-const logout = () => {
-  try{
-    await myAxios.post('/api/auth/logout')
-  }catch(error){
-
+const logout = async () => {
+  try {
+    await myAxios.post('/api/auth/logout');
+    authStore.clearAuthStore();
+  } catch(error) {
+    console.error(error);
+    alert('로그아웃 처리에 실패했습니다.');
   }
-};
+}
+
 </script>
 
 <template>
@@ -32,25 +35,19 @@ const logout = () => {
         v-if="!authStore.isLoggedIn"
         class="btn btn-small btn-outline"
         @click="redirectLogin()"
-      >
-        로그인
-      </button>
+      >로그인</button>
 
       <button
         v-if="!authStore.isLoggedIn"
         class="btn btn-small"
         @click="redirectSignUp()"
-      >
-        회원가입
-      </button>
+      >회원가입</button>
 
       <button
         v-if="authStore.isLoggedIn"
         class="btn btn-small"
         @click="logout()"
-      >
-        로그아웃
-      </button>
+      >로그아웃</button>
     </div>
   </header>
 </template>
