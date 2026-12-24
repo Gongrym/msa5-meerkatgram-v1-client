@@ -1,6 +1,6 @@
 <script setup>
-import { RouterLink } from "vue-router";
-import { useAuthStore } from "../store/useAuthStore";
+import { RouterLink } from 'vue-router';
+import { useAuthStore } from '../store/useAuthStore';
 
 const authStore = useAuthStore();
 </script>
@@ -8,9 +8,10 @@ const authStore = useAuthStore();
 <template>
   <div v-if="authStore.isLoggedIn && authStore.userInfo" class="user-bar">
     <div class="user-info">
-      <img :src="authStore.userInfo.profile" alt="" class="avatar" />
+      <img :src="authStore.userInfo.profile" alt="" class="avatar">
       <span class="user-nickname">{{ authStore.userInfo.nickname }}</span>
     </div>
+
     <div class="user-bar-actions">
       <RouterLink class="btn btn-icon" to="/posts">
         <span class="icon icon-list"></span>
